@@ -1,0 +1,9 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio de Nicolas Renz (Diottodev) — dark, neutro + verde, animações fluidas.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

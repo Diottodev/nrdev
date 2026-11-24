@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolas Renz — nrdev | Desenvolvedor Full Stack</title>
+  <meta name="description" content="Nicolas Renz (nrdev) — engenheiro de software full stack. Sistemas em produção com TypeScript, React, Node.js e Rust, além de jogos de navegador e ferramentas de IA." />
+  <meta name="author" content="Nicolas Renz" />
+  <meta name="theme-color" content="#0a0a09" />
+  <link rel="canonical" href="https://diottodev.github.io/nrdev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Nicolas Renz — nrdev | Desenvolvedor Full Stack" />
+  <meta property="og:description" content="Sistemas em produção, interfaces com intenção e jogos de navegador. TypeScript, Node.js, React e Rust." />
+  <meta property="og:url" content="https://diottodev.github.io/nrdev/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nicolas Renz — nrdev" />
+  <meta name="twitter:description" content="Desenvolvedor Full Stack. Sistemas em produção, interfaces e jogos de navegador." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a09'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' font-weight='bold' fill='%234ade80' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nicolas Renz",
+    "alternateName": "nrdev",
+    "url": "https://diottodev.github.io/nrdev/",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "worksFor": { "@type": "Organization", "name": "Cogna Educação" },
+    "sameAs": [
+      "https://github.com/Diottodev",
+      "https://www.linkedin.com/in/diottodev/"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=20261123-nrdev6" />
+</head>
+<body data-loading>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__center">
+      <p class="preloader__hello mono" id="preloaderWord">OLÁ</p>
+      <h1 class="preloader__name">
+        <span class="preloader__line"><span>NICOLAS</span></span>
+        <span class="preloader__line"><span>RENZ<i class="accent">.</i></span></span>
+      </h1>
+    </div>
+    <div class="preloader__footer">
+      <span class="mono preloader__status" id="preloaderStatus">CARREGANDO SISTEMA</span>
+      <span class="preloader__count" id="preloaderCount">0</span>
+    </div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+  </div>
+  <div class="curtain curtain--1"></div>
+  <div class="curtain curtain--2"></div>
+
+  <!-- ══════════ NOISE ══════════ -->
+  <div class="noise" aria-hidden="true"></div>
+  <canvas class="cursor-fluid" id="cursorFluid" aria-hidden="true"></canvas>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="header">
+    <a href="#top" class="header__logo magnetic" data-cursor="hover">NR<i class="accent">—</i>DEV</a>
+    <nav class="header__nav mono">
+      <a href="#sobre" class="magnetic" data-cursor="hover">SOBRE</a>
+      <a href="#trabalhos" class="magnetic" data-cursor="hover">TRABALHOS</a>
+      <a href="#github" class="magnetic" data-cursor="hover">GITHUB</a>
+      <a href="#stack" class="magnetic" data-cursor="hover">STACK</a>
+      <a href="#contato" class="magnetic" data-cursor="hover">CONTATO</a>
+    </nav>
+    <div class="header__actions">
+      <div class="header__status mono">
+        <span class="dot"></span> DISPONÍVEL PARA PROJETOS
+      </div>
+      <button class="header__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Menu principal">
+      <a href="#sobre" data-cursor="hover"><span class="mono">01</span>SOBRE</a>
+      <a href="#trabalhos" data-cursor="hover"><span class="mono">02</span>TRABALHOS</a>
+      <a href="#github" data-cursor="hover"><span class="mono">03</span>GITHUB</a>
+      <a href="#stack" data-cursor="hover"><span class="mono">04</span>STACK</a>
+      <a href="#contato" data-cursor="hover"><span class="mono">05</span>CONTATO</a>
+    </nav>
+    <div class="mobile-menu__footer mono">
+      <a href="mailto:nicodiottodev@gmail.com" data-cursor="hover">EMAIL ↗</a>
+      <a href="https://github.com/Diottodev" target="_blank" rel="noopener" data-cursor="hover">GITHUB ↗</a>
+      <a href="https://www.linkedin.com/in/diottodev/" target="_blank" rel="noopener" data-cursor="hover">LINKEDIN ↗</a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero glsl-hover">
+      <div class="hero__binary mono" aria-hidden="true">
+        <span>01101110 01101001 01100011</span>
+        <span>‹dev/›</span>
+        <span>15°47′38″ S 47°52′58″ W</span>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__label mono reveal-line"><span>PORTFÓLIO 2026 — ENGENHARIA DE SOFTWARE</span></p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span class="split-chars">NICOLAS</span></span>
+          <span class="hero__line hero__line--outline"><span class="split-chars">RENZ</span><span class="hero__asterisk accent split-chars">*</span></span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__role reveal-line"><span>Full Stack Engineer<br /><em>Produto, arquitetura</em> & interface</span></p>
+          <p class="hero__desc reveal-line"><span>Sistemas em produção, interfaces com intenção e jogos de navegador. TypeScript, Node.js, React e Rust. Software que resolve, do banco à tela.</span></p>
+        </div>
+      </div>
+
+      <div class="hero__footer">
+        <div class="hero__scroll mono">
+          <span class="hero__scroll-line"></span>
+          SCROLL PARA EXPLORAR
+        </div>
+        <div class="hero__meta mono">
+          <span>BRASIL — REMOTO</span>
+          <span class="accent">TS·NODE·RUST</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>FULL STACK <i>✦</i> TYPESCRIPT <i>✦</i> NODE.JS <i>✦</i> REACT <i>✦</i> RUST <i>✦</i> NEXT.JS <i>✦</i> SVELTE <i>✦</i> POSTGRESQL <i>✦</i> AWS <i>✦</i> DOCKER <i>✦</i> CANVAS <i>✦</i> </span><span>FULL STACK <i>✦</i> TYPESCRIPT <i>✦</i> NODE.JS <i>✦</i> REACT <i>✦</i> RUST <i>✦</i> NEXT.JS <i>✦</i> SVELTE <i>✦</i> POSTGRESQL <i>✦</i> AWS <i>✦</i> DOCKER <i>✦</i> CANVAS <i>✦</i> </span>
+      </div>
+    </div>
+
+    <!-- ══════════ SOBRE ══════════ -->
+    <section class="section about" id="sobre">
+      <div class="section__head">
+        <span class="section__num mono">01</span>
+        <span class="section__tag mono">SOBRE</span>
+        <span class="section__line"></span>
+      </div>
+
+      <div class="about__grid">
+        <h2 class="about__title reveal-words glsl-hover">
+          Sistemas que <em>sustentam</em> a operação. Interfaces que <em>resolvem</em>.
+        </h2>
+        <div class="about__body">
+          <p class="reveal-line"><span>Trabalho com produto e engenharia no mesmo movimento: entender o problema, desenhar a solução e colocar em produção. Já construí SaaS multi-tenant, integrações com ERP, dashboards operacionais e jogos de navegador feitos com Canvas e JavaScript puro.</span></p>
+          <p class="reveal-line"><span>Gosto de código legível, arquitetura que não complica e interfaces que explicam a si mesmas. Atuo de APIs e banco de dados a front-end, passando por CI/CD, observabilidade e cloud.</span></p>
+          <p class="reveal-line"><span>Um desses sistemas roda em produção na <a href="https://farmake.com.br/" target="_blank" rel="noopener">Farmake</a>, conectando ERP, estoque e loja.</span></p>
+
+          <ul class="about__stats">
+            <li class="stat">
+              <span class="stat__num" data-count="21">0</span>
+              <span class="stat__label mono">REPOSITÓRIOS<br />PÚBLICOS</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="91">0</span>
+              <span class="stat__label mono">SKILLS DE IA<br />PUBLICADAS</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="4">0</span>
+              <span class="stat__label mono">ANOS<br />DE CÓDIGO</span>
+            </li>
+            <li class="stat">
+              <span class="stat__num" data-count="2" data-pad="2">0</span>
+              <span class="stat__label mono">JOGOS<br />DE NAVEGADOR</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TRABALHOS ══════════ -->
+    <section class="section work" id="trabalhos">
+      <div class="section__head">
+        <span class="section__num mono">02</span>
+        <span class="section__tag mono">TRABALHOS SELECIONADOS</span>
+        <span class="section__line"></span>
+        <span class="section__count mono">(06)</span>
+      </div>
+
+      <p class="work__intro reveal-line"><span>Seis projetos que saíram do protótipo e viraram produto, ferramenta ou jogo. Todos com código aberto.</span></p>
+
+      <div class="project-group">
+        <div class="project-group__heading"><span class="mono">PRODUTOS & OPEN SOURCE</span><span class="project-group__rule"></span><span class="project-group__count mono">06 PROJETOS</span></div>
+        <div class="project-grid">
+          <article class="project-card project-card--featured glsl-hover" data-project="eclipse" data-visibility="PUBLICO" data-title="Eclipse: Terminal 13" data-description="Jogo de infiltração e extração em um terminal futurista. Recupere núcleos de dados, desvie dos drones e alcance o transporte antes que o setor colapse." data-stack="CANVAS · JAVASCRIPT · ÁUDIO WEB" data-code="https://github.com/Diottodev/operacao-dossie" data-live="">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Eclipse: Terminal 13">
+              <div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>nicolas.dev / eclipse-13</span><b>↗</b></div><div class="project-browser__screen visual--eclipse"><span class="visual-kicker mono">EXTRAÇÃO · SETOR 13</span><span class="visual-title">ECLIPSE</span><span class="visual-mark">◉</span><span class="visual-bottom mono">DATA CORES <i>06 / 06</i></span></div></div>
+              <span class="project-open__hint mono">ABRIR FRAME ↗</span>
+            </button>
+            <div class="project-card__info"><div><span class="project-index mono">01 / JOGO</span><h3>Eclipse: Terminal 13</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">CANVAS · JS PURO</span><a href="https://github.com/Diottodev/operacao-dossie" target="_blank" rel="noopener" data-cursor="hover">CÓDIGO ↗</a></div>
+          </article>
+          <article class="project-card glsl-hover" data-project="ringue" data-visibility="PUBLICO" data-title="Ringue Zero" data-description="Boxe arcade com leitura de golpes, esquivas no tempo certo e oito desafios. Canvas e JavaScript puro, sem engine." data-stack="CANVAS · JAVASCRIPT · GAME LOOP" data-code="https://github.com/Diottodev/ringue-politico" data-live="">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Ringue Zero">
+              <div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>nicolas.dev / ringue-zero</span><b>↗</b></div><div class="project-browser__screen visual--ringue"><span class="visual-kicker mono">CIRCUITO DE BOXE · 01/08</span><span class="visual-title">RINGUE<br />ZERO</span><span class="visual-ring"></span><span class="visual-bottom mono">JAB <i>ESQUIVA</i> DIRETO</span></div></div>
+              <span class="project-open__hint mono">ABRIR FRAME ↗</span>
+            </button>
+            <div class="project-card__info"><div><span class="project-index mono">02 / JOGO</span><h3>Ringue Zero</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">CANVAS · JS PURO</span><a href="https://github.com/Diottodev/ringue-politico" target="_blank" rel="noopener" data-cursor="hover">CÓDIGO ↗</a></div>
+          </article>
+          <article class="project-card glsl-hover" data-project="runic" data-visibility="PUBLICO" data-title="Runic" data-description="Skills e ferramentas para agentes de código, distribuídas como servidor MCP e extensões para diferentes editores." data-stack="AI TOOLING · SKILLS · MCP" data-code="https://github.com/Diottodev/runic" data-live="https://runic.diottodev.com/">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Runic">
+              <div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>runic.diottodev.com</span><b>↗</b></div><div class="project-browser__screen visual--runic"><span class="visual-kicker mono">TOOLS FOR THINKING MACHINES</span><span class="visual-title">RUNIC<span>_</span></span><span class="visual-runic-grid mono">CODE REVIEW / AGENTS / MCP</span><span class="visual-bottom mono">SKILLS <i>01—91</i></span></div></div>
+              <span class="project-open__hint mono">ABRIR FRAME ↗</span>
+            </button>
+            <div class="project-card__info"><div><span class="project-index mono">03 / AI TOOLING</span><h3>Runic</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">AI TOOLING · SKILLS</span><a href="https://github.com/Diottodev/runic" target="_blank" rel="noopener" data-cursor="hover">CÓDIGO ↗</a></div>
+          </article>
+          <article class="project-card glsl-hover" data-project="zenithly" data-visibility="PUBLICO" data-title="Zenithly" data-description="Workspace pessoal que reúne e-mail, agenda, tarefas e notas em um só lugar, com API própria em Node.js e autenticação OAuth." data-stack="NEXT.JS · NODE.JS · TYPESCRIPT · POSTGRESQL" data-code="https://github.com/Diottodev/zenithly-ui" data-live="https://api.zenithly.diottodev.com/docs/">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Zenithly">
+              <div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>zenithly.app / workspace</span><b>↗</b></div><div class="project-browser__screen visual--zenithly"><span class="visual-kicker mono">YOUR DIGITAL SPACE</span><span class="visual-title">ZENITHLY</span><span class="visual-panels"><i>MAIL</i><i>TASKS</i><i>NOTES</i></span><span class="visual-bottom mono">ONE SPACE. CLEAR MIND.</span></div></div>
+              <span class="project-open__hint mono">ABRIR FRAME ↗</span>
+            </button>
+            <div class="project-card__info"><div><span class="project-index mono">04 / PRODUTO</span><h3>Zenithly</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">NEXT · NODE · PG</span><a href="https://github.com/Diottodev/zenithly-ui" target="_blank" rel="noopener" data-cursor="hover">CÓDIGO ↗</a></div>
+          </article>
+          <article class="project-card glsl-hover" data-project="smartfood" data-visibility="PUBLICO" data-title="Smart Food" data-description="SaaS de operação para restaurantes: cardápio, KDS, pedidos, entregas, caixa e reativação de clientes. Interface editorial e operação em tempo real." data-stack="TANSTACK START · REACT · SUPABASE · CLOUDFLARE" data-code="https://github.com/Diottodev/smart-food" data-live="">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Smart Food"><div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>smartfood / kitchen</span><b>↗</b></div><div class="project-browser__screen visual--food"><span class="visual-kicker mono">FRESH FROM THE KITCHEN</span><span class="visual-title">SMART<br />FOOD<span>+</span></span><span class="visual-order mono">PEDIDO #0042 <i>EM PREPARO</i></span><span class="visual-bottom mono">MENU · PEDIDOS · ENTREGAS</span></div></div><span class="project-open__hint mono">ABRIR FRAME ↗</span></button>
+            <div class="project-card__info"><div><span class="project-index mono">05 / PRODUTO</span><h3>Smart Food</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">TANSTACK · SUPABASE</span><a href="https://github.com/Diottodev/smart-food" target="_blank" rel="noopener" data-cursor="hover">CÓDIGO ↗</a></div>
+          </article>
+          <article class="project-card project-card--featured glsl-hover" data-project="farmake" data-visibility="PUBLICO" data-title="Farmake Sync" data-description="Sincronização entre Bling ERP e a loja da Farmake: estoque, vendas, produtos e estornos, com dashboard operacional e deploy automatizado." data-stack="NODE.JS · TYPESCRIPT · PRISMA · POSTGRESQL" data-code="https://github.com/Diottodev/farmake-api" data-live="https://farmake.com.br/">
+            <button class="project-open" type="button" data-cursor="view" aria-label="Abrir frame de Farmake Sync"><div class="project-browser"><div class="project-browser__bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>operations / sync status</span><b>↗</b></div><div class="project-browser__screen visual--farmake"><span class="visual-kicker mono">ERP ↔ COMMERCE</span><span class="visual-title">SYNC<span>_</span>FLOW</span><span class="visual-sync"><i>STOCK</i><b>●</b><i>ORDERS</i><b>●</b><i>PRODUCTS</i></span><span class="visual-bottom mono">JOBS · RETRIES · HEALTH</span></div></div><span class="project-open__hint mono">ABRIR FRAME ↗</span></button>
+            <div class="project-card__info"><div><span class="project-index mono">06 / INTEGRAÇÃO</span><h3>Farmake Sync</h3></div><span class="visibility-badge visibility-badge--public mono">PÚBLICO ↗</span></div>
+            <div class="project-card__footer"><span class="mono">BLING · E-COMMERCE</span><a href="https://farmake.com.br/" target="_blank" rel="noopener" data-cursor="hover">SITE ↗</a></div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════ GITHUB ══════════ -->
+    <section class="section github" id="github">
+      <div class="section__head">
+        <span class="section__num mono">03</span>
+        <span class="section__tag mono">GITHUB · OPEN SOURCE</span>
+        <span class="section__line"></span>
+      </div>
+      <div class="github__layout">
+        <div class="github__intro">
+          <div class="github__identity"><img src="https://avatars.githubusercontent.com/u/89016052?v=4" alt="Avatar de Nicolas Renz no GitHub" loading="lazy" /><div><span class="mono">@DIOTTODEV</span><h2>Construindo<br /><em>em público.</em></h2></div></div>
+          <p>Código aberto, ferramentas para quem constrói e experimentos que começaram como teste e viraram produto.</p>
+          <a class="github__profile magnetic" href="https://github.com/Diottodev" target="_blank" rel="noopener" data-cursor="hover">VER PERFIL COMPLETO <span>↗</span></a>
+        </div>
+        <div class="github__data">
+          <div class="github__stats">
+            <div class="github__stat"><strong id="githubRepoCount">21</strong><span class="mono">REPOSITÓRIOS PÚBLICOS</span></div>
+            <div class="github__stat"><strong id="githubFollowers">34</strong><span class="mono">SEGUIDORES</span></div>
+            <div class="github__stat"><strong id="githubStars">—</strong><span class="mono">STARS NOS PROJETOS</span></div>
+          </div>
+          <div class="github__repos" id="githubRepos" aria-live="polite">
+            <a class="github-repo" href="https://github.com/Diottodev/runic" target="_blank" rel="noopener"><span><b>runic</b><small>Skills e tooling MCP para desenvolvimento com IA.</small></span><i class="mono">★ 1</i></a>
+            <a class="github-repo" href="https://github.com/Diottodev/smart-food" target="_blank" rel="noopener"><span><b>smart-food</b><small>SaaS de operação para restaurantes com TanStack Start e Supabase.</small></span><i class="mono">★ 0</i></a>
+            <a class="github-repo" href="https://github.com/Diottodev/farmake-api" target="_blank" rel="noopener"><span><b>farmake-api</b><small>Integração Bling ↔ loja virtual com Node.js, Prisma e PostgreSQL.</small></span><i class="mono">★ 0</i></a>
+          </div>
+          <p class="github__sync mono" id="githubSync">DADOS PÚBLICOS · API GITHUB</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ STACK ══════════ -->
+    <section class="section stack" id="stack">
+      <div class="section__head">
+        <span class="section__num mono">04</span>
+        <span class="section__tag mono">STACK & FERRAMENTAS</span>
+        <span class="section__line"></span>
+      </div>
+
+      <div class="stack__grid">
+        <div class="stack__col">
+          <h3 class="stack__col-title mono">LINGUAGENS</h3>
+          <ul>
+            <li class="stack__row" data-cursor="hover"><span>TypeScript</span><i class="mono">●●●●●</i></li>
+            <li class="stack__row" data-cursor="hover"><span>JavaScript</span><i class="mono">●●●●●</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Rust</span><i class="mono">●●●○○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Python</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>SQL</span><i class="mono">●●●●○</i></li>
+          </ul>
+        </div>
+        <div class="stack__col">
+          <h3 class="stack__col-title mono">FRAMEWORKS</h3>
+          <ul>
+            <li class="stack__row" data-cursor="hover"><span>Node.js</span><i class="mono">●●●●●</i></li>
+            <li class="stack__row" data-cursor="hover"><span>React / Next.js</span><i class="mono">●●●●●</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Fastify / NestJS</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Svelte / SvelteKit</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Express</span><i class="mono">●●●●●</i></li>
+          </ul>
+        </div>
+        <div class="stack__col">
+          <h3 class="stack__col-title mono">DADOS & DEVOPS</h3>
+          <ul>
+            <li class="stack__row" data-cursor="hover"><span>PostgreSQL</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>MongoDB</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Docker / CI-CD</span><i class="mono">●●●●○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>AWS / Azure</span><i class="mono">●●●○○</i></li>
+            <li class="stack__row" data-cursor="hover"><span>Nginx / PM2</span><i class="mono">●●●●○</i></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ EXPERIÊNCIA ══════════ -->
+    <section class="section xp">
+      <div class="section__head">
+        <span class="section__num mono">05</span>
+        <span class="section__tag mono">EXPERIÊNCIA</span>
+        <span class="section__line"></span>
+      </div>
+
+      <ul class="xp__list">
+        <li class="xp__item">
+          <span class="xp__period mono">2025 — ATUAL</span>
+          <div class="xp__info">
+            <h3>Desenvolvedor de Software · Cogna Educação</h3>
+            <p>Produtos educacionais em TypeScript e React, com frentes em Next.js e Node.js. Atuação em squad ágil, com foco em performance, arquitetura e qualidade de código.</p>
+          </div>
+          <span class="xp__place mono">COGNA EDUCAÇÃO</span>
+        </li>
+        <li class="xp__item">
+          <span class="xp__period mono">2024 — ATUAL</span>
+          <div class="xp__info">
+            <h3>Produtos independentes · nrdev</h3>
+            <p>Concepção, engenharia e operação de produtos próprios: Smart Food (operação para restaurantes) e Farmake Sync (integração ERP ↔ loja).</p>
+          </div>
+          <span class="xp__place mono">NRDEV</span>
+        </li>
+        <li class="xp__item">
+          <span class="xp__period mono">2022 — 2025</span>
+          <div class="xp__info">
+            <h3>Desenvolvedor de Software · Bertic</h3>
+            <p>Plataforma de Indústria 4.0 em Next.js, Node.js e TypeScript. Também construí interfaces React para coletores de dados em campo, reduzindo o tempo de coleta em 40%.</p>
+          </div>
+          <span class="xp__place mono">BERTIC</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ══════════ CONTATO ══════════ -->
+    <section class="section contact" id="contato">
+      <div class="contact__inner">
+        <p class="contact__label mono reveal-line"><span>TEM UM PROJETO EM MENTE?</span></p>
+        <h2 class="contact__title glsl-hover">
+          <span class="hero__line"><span class="split-chars-scroll">VAMOS</span></span>
+          <span class="hero__line"><span class="split-chars-scroll">CRIAR<i class="accent">_</i></span></span>
+          <span class="hero__line hero__line--outline"><span class="split-chars-scroll">ALGO</span></span>
+        </h2>
+        <p class="contact__sub reveal-line"><span>Tem um problema difícil? Me conta o que precisa sair do papel.</span></p>
+
+        <button class="contact__email magnetic" id="copyEmail" data-cursor="hover">
+          <span class="contact__email-text">nicodiottodev@gmail.com</span>
+          <span class="contact__email-copy mono" id="copyLabel">COPIAR</span>
+        </button>
+
+        <ul class="contact__socials mono">
+      <li><a href="https://github.com/Diottodev" target="_blank" rel="noopener" class="magnetic" data-cursor="hover">GITHUB ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/diottodev/" target="_blank" rel="noopener" class="magnetic" data-cursor="hover">LINKEDIN ↗</a></li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════ MARQUEE OUTRO ══════════ -->
+    <div class="marquee marquee--outline" aria-hidden="true">
+      <div class="marquee__track marquee__track--reverse">
+        <span>OBRIGADO & ATÉ BREVE <i>✦</i> THANK YOU & SEE YOU SOON <i>✦</i> </span><span>OBRIGADO & ATÉ BREVE <i>✦</i> THANK YOU & SEE YOU SOON <i>✦</i> </span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="footer__col mono">
+      <span>© 2026 NICOLAS RENZ</span>
+      <span>DESIGN & CODE — NRDEV</span>
+    </div>
+    <div class="footer__col mono">
+      <span>BRASIL — 15°47′38″ S 47°52′58″ W</span>
+      <span>HORA LOCAL — <i class="accent" id="localTime">--:--:--</i></span>
+    </div>
+    <button class="footer__top mono magnetic" id="backToTop" data-cursor="hover">VOLTAR AO TOPO ↑</button>
+  </footer>
+
+  <div class="project-viewer" id="projectViewer" aria-hidden="true">
+    <button class="project-viewer__backdrop" type="button" data-close-project aria-label="Fechar prévia do projeto"></button>
+    <section class="project-viewer__dialog" role="dialog" aria-modal="true" aria-labelledby="projectViewerTitle" tabindex="-1">
+      <header class="project-viewer__header"><span class="mono"><i class="dot"></i> FRAME / CASE STUDY</span><button type="button" class="project-viewer__close magnetic" data-close-project aria-label="Fechar">FECHAR <b>×</b></button></header>
+      <div class="project-viewer__frame" id="projectViewerFrame"></div>
+      <div class="project-viewer__details"><div><span class="project-index mono" id="projectViewerVisibility">PÚBLICO</span><h2 id="projectViewerTitle">Projeto</h2><p id="projectViewerDescription"></p><span class="mono project-viewer__stack" id="projectViewerStack"></span></div><div class="project-viewer__actions" id="projectViewerActions"></div></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/main.js?v=20261123-nrdev6"></script>
+</body>
+</html>
