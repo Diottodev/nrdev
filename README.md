@@ -6,10 +6,11 @@ Aplicações web, lojas virtuais e integrações. Cada projeto tem um resumo, um
 
 | Projeto | Trabalho | Acesso |
 | --- | --- | --- |
-| Smart Food | Fila de pedidos, cardápio e gestão do turno | [Demonstração](https://smart-food-diotto.vercel.app/) · [Código](https://github.com/Diottodev/smart-food) |
+| Smart Food | Fila de pedidos, cardápio e gestão do turno | [Aplicativo](https://smart-food-diotto.vercel.app/) · [Código](https://github.com/Diottodev/smart-food) |
 | FarMake | Integração do Bling com a loja virtual | [Loja](https://farmake.com.br/) · Código privado |
 | VULTO IX | Catálogo, sacola e checkout de streetwear | [Loja](https://www.vultoix.store/) |
 | Soul Bakehouse | Montagem de caixas personalizadas e encomendas | [Site](https://soul-bakehouse-calgary.vercel.app/) |
+| Runic | Catálogo de skills e servidor MCP para editores | [Código](https://github.com/Diottodev/runic) · [npm](https://www.npmjs.com/package/@diottodev/runic) |
 
 ## Desenvolvimento
 
@@ -23,3 +24,7 @@ Execute `npm start` e abra `http://localhost:3000`. O site usa HTML, CSS e JavaS
 ## Publicação
 
 O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a versão dos arquivos no HTML. Antes do envio, confira os quatro destinos, a navegação por teclado e a visualização em telas pequenas.
+
+## Publicação no Coolify
+
+Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Ao ativar o domínio próprio, atualize o endereço canônico, `og:url` e a URL nos dados estruturados.
