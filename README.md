@@ -1,10 +1,10 @@
 # nrdev — Portfólio de Nicolas Renz
 
-Portfólio pessoal de engenharia de software: produtos em produção, ferramentas open source e jogos de navegador. Interface editorial em dark mode, com preloader, scroll suave, animações e seis projetos públicos.
+Portfólio pessoal de engenharia de software: produtos, ferramentas open source e jogos de navegador. Interface editorial em dark mode, com preloader, scroll suave, animações e cinco projetos públicos.
 
 ## Destaques
 
-- Seis projetos públicos: Eclipse: Terminal 13, Ringue Zero, Runic, Zenithly, Smart Food e Farmake Sync.
+- Cinco projetos públicos: Eclipse: Terminal 13, Ringue Zero, Runic, Zenithly e Smart Food.
 - Cards com tilt 3D, glow reativo e frames visuais por projeto.
 - Menu mobile acessível, navegação por teclado e suporte a `prefers-reduced-motion`.
 - SEO com Open Graph, Twitter Cards e JSON-LD.

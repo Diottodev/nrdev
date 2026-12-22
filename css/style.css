@@ -472,10 +472,7 @@ body.menu-open { overflow: hidden; }
 .visual--food .visual-title span { color: var(--green); }
 .visual-order { color: rgba(237,236,232,.68); font-size: .62rem; position: relative; z-index: 1; }
 .visual-order i { color: var(--green); font-style: normal; margin-left: .75rem; }
-.visual--farmake { background: repeating-linear-gradient(90deg, transparent 0 44px, rgba(74,222,128,.08) 45px 46px), linear-gradient(135deg, #111511, #182019 55%, #101210); }
-.visual--farmake .visual-title { font-size: clamp(2rem, 5vw, 4.4rem); }
-.visual-sync { display: flex; align-items: center; gap: .55rem; color: rgba(237,236,232,.7); font: .52rem var(--font-mono); position: relative; z-index: 1; flex-wrap: wrap; }
-.visual-sync b { color: var(--green); font-weight: 400; }
+
 .project-card__info { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding: 1.1rem 0 .8rem; }
 .project-index { color: var(--green); font-size: .6rem; letter-spacing: .08em; }
 .project-card__info h3 { position: relative; display: inline-block; margin-top: .35rem; font: 700 clamp(1.2rem, 2vw, 1.7rem)/1.05 var(--font-display); text-transform: uppercase; }

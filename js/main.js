@@ -1026,7 +1026,7 @@ void main () {
       $("#githubFollowers").textContent = profile.followers;
       $("#githubStars").textContent = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 
-      const picks = ["runic", "smart-food", "farmake-api"];
+      const picks = ["runic", "smart-food", "zenithly-ui"];
       const featured = picks.map((name) => repos.find((repo) => repo.name === name)).filter(Boolean);
       if (featured.length) {
         $("#githubRepos").replaceChildren(...featured.map((repo) => {
