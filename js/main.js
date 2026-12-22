@@ -1,14 +1,15 @@
 /* ═══════════════════════════════════════════════════
    NICOLAS RENZ — PORTFÓLIO
-   preloader · lenis · gsap · cursor · preview · clock
+   lenis · gsap · cursor · preview · clock
    ═══════════════════════════════════════════════════ */
 
 (() => {
   "use strict";
 
-  gsap.registerPlugin(ScrollTrigger);
+  const animate = Boolean(window.gsap && window.ScrollTrigger);
+  if (animate) gsap.registerPlugin(ScrollTrigger);
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = !animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ── helpers ─────────────────────────────────────── */
@@ -41,113 +42,19 @@
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    lenis.stop(); // trava durante o preloader
   }
 
   const scrollTo = (target) => {
     if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4 });
-    else if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
-    else target.scrollIntoView({ behavior: "smooth" });
+    else if (typeof target === "number") window.scrollTo({ top: target, behavior: reducedMotion ? "instant" : "smooth" });
+    else target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
   };
 
-  /* ── PRELOADER ───────────────────────────────────── */
-  const preloader = $("#preloader");
-  const count = $("#preloaderCount");
-  const bar = $("#preloaderBar");
-  const status = $("#preloaderStatus");
-  const word = $("#preloaderWord");
-
-  const greetings = ["OLÁ", "HELLO", "BONJOUR", "HOLA", "CIAO", "こんにちは", "OLÁ"];
-  const statusSteps = [
-    "CARREGANDO SISTEMA",
-    "COMPILANDO PIXELS",
-    "CALIBRANDO ANIMAÇÕES",
-    "OTIMIZANDO TOKENS",
-    "QUASE LÁ",
-  ];
-
-  function heroIntro() {
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.to(".header", { opacity: 1, duration: 0.8 }, 0)
-      .to(".hero__line > span", { y: 0, duration: 1.3, stagger: 0.09, ease: "expo.out" }, 0)
-      .to(".hero__label > span, .hero__role > span, .hero__desc > span",
-        { y: 0, duration: 1.1, stagger: 0.08 }, 0.25)
-      .fromTo(".hero__binary span",
-        { opacity: 0, x: 20 },
-        { opacity: 1, x: 0, duration: 0.9, stagger: 0.1 }, 0.5)
-      .fromTo(".hero__footer",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.9 }, 0.7);
-    return tl;
-  }
-
-  function runPreloader() {
-    // estado inicial do hero
-    gsap.set(".hero__line > span", { y: "112%" });
-    gsap.set(".hero__label > span, .hero__role > span, .hero__desc > span", { y: "112%" });
-
-    if (reducedMotion) {
-      preloader.remove();
-      document.body.removeAttribute("data-loading");
-      gsap.set(".hero__line > span, .hero__label > span, .hero__role > span, .hero__desc > span", { y: 0 });
-      gsap.set(".header", { opacity: 1 });
-      lenis && lenis.start();
-      initScrollAnimations();
-      return;
-    }
-
-    const progress = { value: 0 };
-    const tl = gsap.timeline();
-
-    // saudações rotativas
-    greetings.forEach((g, i) => {
-      tl.call(() => (word.textContent = g), null, i * 0.32);
-    });
-
-    // nome sobe
-    tl.to(".preloader__line span", {
-      y: 0, duration: 1, stagger: 0.1, ease: "expo.out",
-    }, 0.2);
-
-    // contador 0 → 100
-    tl.to(progress, {
-      value: 100,
-      duration: 2.4,
-      ease: "power2.inOut",
-      onUpdate() {
-        const v = Math.round(progress.value);
-        count.textContent = v;
-        bar.style.width = v + "%";
-        status.textContent = statusSteps[Math.min(Math.floor(v / 22), statusSteps.length - 1)];
-      },
-    }, 0.3);
-
-    // saída: nome desce, cortinas cobrem e revelam
-    tl.to(".preloader__center, .preloader__footer", {
-      opacity: 0, y: -30, duration: 0.55, ease: "power2.in",
-    }, "+=0.25")
-      .set(".curtain", { transformOrigin: "bottom" })
-      .to(".curtain--1", { scaleY: 1, duration: 0.55, ease: "expo.inOut" }, "<")
-      .to(".curtain--2", { scaleY: 1, duration: 0.55, ease: "expo.inOut" }, "<0.1")
-      .call(() => {
-        preloader.remove();
-        document.body.removeAttribute("data-loading");
-        lenis && lenis.start();
-        initScrollAnimations();
-      })
-      .set(".curtain", { transformOrigin: "top" })
-      .to(".curtain--2", { scaleY: 0, duration: 0.75, ease: "expo.inOut" })
-      .to(".curtain--1", { scaleY: 0, duration: 0.75, ease: "expo.inOut" }, "<0.12")
-      .add(heroIntro(), "<0.25")
-      .set(".curtain", { display: "none" });
-  }
-
-  /* ── ANIMAÇÕES DE SCROLL ─────────────────────────── */
   function initScrollAnimations() {
-    if (reducedMotion) {
-      gsap.set(".reveal-line > span, .reveal-words", { y: 0, opacity: 1 });
-      return;
-    }
+    if (reducedMotion) return;
+    gsap.from(".hero__title .hero__line > span", {
+      y: "108%", duration: .8, stagger: .07, ease: "expo.out",
+    });
 
     // linhas que sobem
     $$(".reveal-line > span").forEach((el) => {
@@ -155,23 +62,6 @@
       gsap.fromTo(el, { y: "112%" }, {
         y: 0, duration: 1.1, ease: "expo.out",
         scrollTrigger: { trigger: el, start: "top 88%" },
-      });
-    });
-
-    // título "sobre" palavra por palavra
-    $$(".reveal-words").forEach((el) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.innerHTML = words.map((w) => {
-        const isEm = false;
-        return `<span class="w" style="display:inline-block;overflow:hidden;vertical-align:top;"><span class="wi" style="display:inline-block;will-change:transform;">${w}</span></span>`;
-      }).join(" ");
-      // re-marca <em> perdidos: pinta palavras-chave
-      $$(".wi", el).forEach((wi) => {
-        if (["sustentam", "resolvem"].some((k) => wi.textContent.includes(k))) wi.style.color = "var(--green)";
-      });
-      gsap.fromTo($$(".wi", el), { y: "110%" }, {
-        y: 0, duration: 1, stagger: 0.035, ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 85%" },
       });
     });
 
@@ -220,22 +110,6 @@
       gsap.fromTo(head, { opacity: 0, y: 24 }, {
         opacity: 1, y: 0, duration: 0.8, ease: "expo.out",
         scrollTrigger: { trigger: head, start: "top 92%" },
-      });
-    });
-
-    // contadores de estatísticas
-    $$(".stat__num").forEach((el) => {
-      const target = parseInt(el.dataset.count, 10);
-      const pad = parseInt(el.dataset.pad || "0", 10);
-      const obj = { v: 0 };
-      gsap.to(obj, {
-        v: target, duration: 1.6, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 90%" },
-        onUpdate() {
-          let txt = String(Math.round(obj.v));
-          if (pad) txt = txt.padStart(pad, "0");
-          el.textContent = txt;
-        },
       });
     });
 
@@ -828,7 +702,7 @@ void main () {
     });
   }
 
-  initFluidCursor();
+  try { initFluidCursor(); } catch { $("#cursorFluid").hidden = true; }
 
   /* ── REAÇÕES DOS ELEMENTOS AO RASTRO ─────────────── */
   function initFluidReactions() {
@@ -966,7 +840,8 @@ void main () {
     projectViewer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("viewer-open");
     lenis && lenis.start();
-    lastFocusedElement?.focus();
+    $$("body > header, main, footer").forEach((el) => el.inert = false);
+    lastFocusedElement?.focus({ preventScroll: true });
   }
 
   function openProjectViewer(card, trigger) {
@@ -974,33 +849,21 @@ void main () {
     viewerTitle.textContent = card.dataset.title;
     viewerDescription.textContent = card.dataset.description;
     viewerStack.textContent = card.dataset.stack;
-    viewerVisibility.textContent = card.dataset.visibility === "PRIVADO" ? "PRIVADO · CASE SOB SOLICITAÇÃO" : "CÓDIGO ABERTO";
-    viewerFrame.replaceChildren($(".project-browser", card).cloneNode(true));
-    viewerActions.replaceChildren();
-
-    const isPrivate = card.dataset.visibility === "PRIVADO";
-    const actions = isPrivate
-      ? [{ label: "SOLICITAR APRESENTAÇÃO ↗", href: `mailto:nicodiottodev@gmail.com?subject=${encodeURIComponent(`${card.dataset.title} — case privado`)}`, primary: true }]
-      : [
-          card.dataset.live ? { label: "ABRIR DEMO ↗", href: card.dataset.live, primary: true } : null,
-          card.dataset.code ? { label: "VER CÓDIGO ↗", href: card.dataset.code } : null,
-        ].filter(Boolean);
-
-    actions.forEach((action) => {
-      const link = document.createElement("a");
-      link.href = action.href;
-      link.target = action.href.startsWith("mailto:") ? "_self" : "_blank";
-      if (link.target === "_blank") link.rel = "noopener";
-      link.textContent = action.label;
-      if (action.primary) link.classList.add("is-primary");
-      viewerActions.append(link);
-    });
+    viewerVisibility.textContent = card.dataset.visibility;
+    const art = $(".project-browser", card).cloneNode(true);
+    art.removeAttribute("style");
+    viewerFrame.replaceChildren(art);
+    const links = $$(".project-card__footer a", card).map((link) => link.cloneNode(true));
+    links[0]?.classList.add("is-primary");
+    viewerActions.replaceChildren(...links);
 
     projectViewer.classList.add("is-open");
     projectViewer.setAttribute("aria-hidden", "false");
     document.body.classList.add("viewer-open");
     lenis && lenis.stop();
-    window.setTimeout(() => viewerDialog.focus(), 20);
+    $$("body > header, main, footer").forEach((el) => el.inert = true);
+    viewerDialog.scrollTop = 0;
+    viewerDialog.focus({ preventScroll: true });
   }
 
   $$(".project-open").forEach((button) => {
@@ -1008,7 +871,19 @@ void main () {
   });
   $$('[data-close-project]').forEach((button) => button.addEventListener("click", closeProjectViewer));
   document.addEventListener("keydown", (event) => {
+    if (!projectViewer.classList.contains("is-open")) return;
     if (event.key === "Escape") closeProjectViewer();
+    if (event.key === "Tab") {
+      const links = $("button, a", viewerDialog);
+      const first = links[0], last = links.at(-1);
+      if (event.shiftKey && [first, viewerDialog].includes(document.activeElement)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   /* ── GITHUB AO VIVO (API PÚBLICA) ────────────────── */
@@ -1026,31 +901,13 @@ void main () {
       $("#githubFollowers").textContent = profile.followers;
       $("#githubStars").textContent = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 
-      const picks = ["runic", "smart-food", "zenithly-ui"];
-      const featured = picks.map((name) => repos.find((repo) => repo.name === name)).filter(Boolean);
-      if (featured.length) {
-        $("#githubRepos").replaceChildren(...featured.map((repo) => {
-          const link = document.createElement("a");
-          link.className = "github-repo";
-          link.href = repo.html_url;
-          link.target = "_blank";
-          link.rel = "noopener";
-          const copy = document.createElement("span");
-          const name = document.createElement("b");
-          const description = document.createElement("small");
-          const stars = document.createElement("i");
-          name.textContent = repo.name;
-          description.textContent = repo.description || `Projeto público em ${repo.language || "desenvolvimento"}.`;
-          stars.className = "mono";
-          stars.textContent = `★ ${repo.stargazers_count}`;
-          copy.append(name, description);
-          link.append(copy, stars);
-          return link;
-        }));
-      }
+      $$("#githubRepos a").forEach((link) => {
+        const repo = repos.find((item) => item.html_url === link.href);
+        if (repo) $("i", link).textContent = "★ " + repo.stargazers_count;
+      });
       sync.textContent = "ATUALIZADO AGORA · API PÚBLICA DO GITHUB";
     } catch {
-      sync.textContent = "DADOS DO GITHUB · EXIBINDO ÚLTIMO SNAPSHOT";
+      sync.textContent = "DADOS DO GITHUB · ÚLTIMA ATUALIZAÇÃO MANUAL";
     }
   }
   loadGitHubProfile();
@@ -1120,16 +977,16 @@ void main () {
     menuToggle.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("is-open")));
     $$(".mobile-menu__nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMenu(false);
+      if (event.key === "Escape" && mobileMenu.classList.contains("is-open")) setMenu(false);
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) setMenu(false);
+      if (window.innerWidth > 760 && mobileMenu.classList.contains("is-open")) setMenu(false);
     });
   }
 
   /* ── NAV / VOLTAR AO TOPO ────────────────────────── */
   $("#backToTop").addEventListener("click", () => scrollTo(0));
-  $$('.header__nav a, .mobile-menu__nav a, .header__logo').forEach((a) => {
+  $$('.header__nav a, .mobile-menu__nav a, .header__logo, .hero__footer a').forEach((a) => {
     a.addEventListener("click", (e) => {
       const href = a.getAttribute("href");
       if (href && href.startsWith("#")) {
@@ -1144,5 +1001,5 @@ void main () {
   $$(".split-chars").forEach((el) => splitChars(el));
 
   /* go */
-  runPreloader();
+  initScrollAnimations();
 })();
