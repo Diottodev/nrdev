@@ -1,46 +1,25 @@
-# nrdev — Portfólio de Nicolas Renz
+# nrdev · Portfólio de Nicolas Renz
 
-Portfólio pessoal de engenharia de software: produtos, ferramentas open source e jogos de navegador. Interface editorial em dark mode, com preloader, scroll suave, animações e cinco projetos públicos.
+[Visite o portfólio](https://diottodev.github.io/nrdev/)
 
-## Destaques
+Aplicações web, lojas virtuais e integrações. Cada projeto tem um resumo, uma prévia com os detalhes da implementação e um link direto.
 
-- Cinco projetos públicos: Eclipse: Terminal 13, Ringue Zero, Runic, Zenithly e Smart Food.
-- Cards com tilt 3D, glow reativo e frames visuais por projeto.
-- Menu mobile acessível, navegação por teclado e suporte a `prefers-reduced-motion`.
-- SEO com Open Graph, Twitter Cards e JSON-LD.
-- Estatísticas do GitHub carregadas em tempo real, com fallback local.
+| Projeto | Trabalho | Acesso |
+| --- | --- | --- |
+| Smart Food | Fila de pedidos, cardápio e gestão do turno | [Demonstração](https://smart-food-diotto.vercel.app/) · [Código](https://github.com/Diottodev/smart-food) |
+| FarMake | Integração do Bling com a loja virtual | [Loja](https://farmake.com.br/) · Código privado |
+| VULTO IX | Catálogo, sacola e checkout de streetwear | [Loja](https://www.vultoix.store/) |
+| Soul Bakehouse | Montagem de caixas personalizadas e encomendas | [Site](https://soul-bakehouse-calgary.vercel.app/) |
 
-## Rodar
+## Desenvolvimento
 
-```bash
-npm start
-# ou
-node server.mjs
-```
+Execute `npm start` e abra `http://localhost:3000`. O site usa HTML, CSS e JavaScript sem etapa de compilação.
 
-Abre em `http://localhost:3000`. Sem build: HTML, CSS e JavaScript puros. GSAP e Lenis vêm por CDN.
+- `index.html` contém os textos, os links e os metadados. A prévia reutiliza os links de cada cartão.
+- `images/` contém as capas locais dos projetos de comércio eletrônico.
+- `css/style.css` define o layout responsivo e a apresentação visual.
+- `js/main.js` controla os detalhes, o menu, os dados públicos do GitHub e as animações opcionais. A preferência de movimento reduzido é respeitada.
 
-## Estrutura
+## Publicação
 
-```text
-portfolio/
-├── index.html      # conteúdo, SEO e estrutura
-├── css/style.css   # tema, layout, animações e responsivo
-├── js/main.js      # preloader, animações, menu, tilt e WebGL
-├── server.mjs      # servidor estático Node sem dependências
-└── package.json
-```
-
-## Deploy
-
-Publicado no GitHub Pages em `https://diottodev.github.io/nrdev/`.
-
-- Branch: `main`
-- Diretório: `/`
-- Build: nenhum
-
-## Conteúdo
-
-- **Experiência**: Cogna Educação, Bertic e produtos independentes nrdev.
-- **Projetos**: links de código e site apontam para os repositórios públicos e deploys ativos.
-- **Contato**: `nicodiottodev@gmail.com`, GitHub e LinkedIn.
+O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a versão dos arquivos no HTML. Antes do envio, confira os quatro destinos, a navegação por teclado e a visualização em telas pequenas.
