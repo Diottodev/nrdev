@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261222-2" />
+  <link rel="stylesheet" href="css/style.css?v=20261222-4" />
 </head>
 <body>
   <!-- ══════════ NOISE ══════════ -->
@@ -47,12 +47,12 @@
 
   <!-- ══════════ HEADER ══════════ -->
   <header class="header">
-    <a href="#top" class="header__logo magnetic" data-cursor="hover">NR<i class="accent">—</i>DEV</a>
-    <nav class="header__nav mono">
+    <a href="#top" aria-label="nrdev, início" class="header__logo magnetic" data-cursor="hover">NR<i class="accent">—</i>DEV</a>
+    <nav class="header__nav mono" aria-label="Seções do portfólio">
       <a href="#trabalhos" class="magnetic" data-cursor="hover">PROJETOS</a>
       <a href="#sobre" class="magnetic" data-cursor="hover">SOBRE</a>
       <a href="#github" class="magnetic" data-cursor="hover">GITHUB</a>
-      <a href="#stack" class="magnetic" data-cursor="hover">STACK</a>
+      <a href="#experiencia" class="magnetic" data-cursor="hover">EXPERIÊNCIA</a>
       <a href="#contato" class="magnetic" data-cursor="hover">CONTATO</a>
     </nav>
     <div class="header__actions">
@@ -70,7 +70,7 @@
       <a href="#trabalhos" data-cursor="hover"><span class="mono">01</span>PROJETOS</a>
       <a href="#sobre" data-cursor="hover"><span class="mono">02</span>SOBRE</a>
       <a href="#github" data-cursor="hover"><span class="mono">03</span>GITHUB</a>
-      <a href="#stack" data-cursor="hover"><span class="mono">04</span>STACK</a>
+      <a href="#experiencia" data-cursor="hover"><span class="mono">04</span>EXPERIÊNCIA</a>
       <a href="#contato" data-cursor="hover"><span class="mono">05</span>CONTATO</a>
     </nav>
     <div class="mobile-menu__footer mono">
@@ -84,69 +84,54 @@
 
     <!-- ══════════ HERO ══════════ -->
     <section class="hero glsl-hover">
-      <div class="hero__binary mono" aria-hidden="true">
-        <span>EDUCAÇÃO</span>
-        <span>E-COMMERCE</span>
-        <span>INDÚSTRIA</span>
-      </div>
-
       <div class="hero__content">
-        <p class="hero__label mono reveal-line"><span>NRDEV / PORTFÓLIO PESSOAL</span></p>
+        <p class="hero__label mono reveal-line"><span>DESENVOLVEDOR DE SOFTWARE</span></p>
         <h1 class="hero__title" aria-label="Nicolas Renz">
           <span class="hero__line"><span class="split-chars">NICOLAS</span></span>
           <span class="hero__line hero__line--outline"><span class="split-chars">RENZ</span><span class="hero__asterisk accent split-chars">*</span></span>
         </h1>
         <div class="hero__row">
-          <p class="hero__role reveal-line"><span>Desenvolvedor de Software<br /><em>TypeScript, React e Node.js</em></span></p>
-          <p class="hero__desc reveal-line"><span>Na Cogna, desenvolvo software para a educação. Nos meus projetos, conecto lojas ao estoque e levo pedidos do celular do cliente à cozinha.</span></p>
+          <p class="hero__role reveal-line"><span>Aplicações web e integrações<br /><em>TypeScript, React e Node.js</em></span></p>
+          <p class="hero__desc reveal-line"><span>Na Cogna Educação, desenvolvo aplicações para o ensino. Também crio lojas virtuais e sistemas que conectam pedidos, pagamentos e estoque.</span></p>
         </div>
       </div>
 
       <div class="hero__footer">
         <a class="hero__scroll mono" href="#trabalhos">
-          <span class="hero__scroll-line"></span>
-          VER PROJETOS ↓
+          Ver projetos <span aria-hidden="true">↓</span>
         </a>
         <div class="hero__meta mono">
-          <span>BRASIL — REMOTO</span>
-          <span class="accent"><a href="#contato">CONTATO ↗</a></span>
+          <span>RIO GRANDE DO SUL · BRASIL</span>
+          <span class="accent"><a href="#contato">FALAR COMIGO ↗</a></span>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ MARQUEE ══════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>FULL STACK <i>✦</i> TYPESCRIPT <i>✦</i> NODE.JS <i>✦</i> REACT <i>✦</i> RUST <i>✦</i> NEXT.JS <i>✦</i> SVELTE <i>✦</i> POSTGRESQL <i>✦</i> AWS <i>✦</i> DOCKER <i>✦</i> APIs <i>✦</i> </span><span>FULL STACK <i>✦</i> TYPESCRIPT <i>✦</i> NODE.JS <i>✦</i> REACT <i>✦</i> RUST <i>✦</i> NEXT.JS <i>✦</i> SVELTE <i>✦</i> POSTGRESQL <i>✦</i> AWS <i>✦</i> DOCKER <i>✦</i> APIs <i>✦</i> </span>
-      </div>
-    </div>
-
-    <!-- ══════════ TRABALHOS ══════════ -->
     <section class="section work" id="trabalhos">
       <div class="section__head">
         <span class="section__num mono">01</span>
-        <span class="section__tag mono">PROJETOS SELECIONADOS</span>
+        <span class="section__tag mono">TRABALHOS</span>
         <span class="section__line"></span>
         <span class="section__count mono">(05)</span>
       </div>
 
-      <h2 class="work__intro">Produtos que desenvolvi</h2>
+      <h2 class="work__intro">Projetos selecionados</h2>
       <div class="project-group">
         <div class="project-grid">
-          <article class="project-card glsl-hover" data-project="smartfood" data-title="Smart Food" data-visibility="Demonstração" data-description="O cliente escolhe os pratos e os adicionais no cardápio. A cozinha vê os detalhes de cada pedido e atualiza o andamento. Na versão de teste, abra uma comanda e acompanhe como a venda aparece no resumo do turno." data-stack="React · TypeScript · TanStack Start · Supabase">
+          <article class="project-card glsl-hover" data-project="smartfood" data-title="Smart Food" data-visibility="Aplicativo web" data-description="Desenvolvi o cardápio, o carrinho e a fila da cozinha. O restaurante define preços e áreas de entrega. O banco confere os valores antes de aceitar o pedido, e o cliente recebe um link para acompanhar cada etapa até a entrega." data-stack="React · TypeScript · TanStack Start · Supabase">
             <button class="project-open" type="button" aria-haspopup="dialog" aria-label="Detalhes de Smart Food">
               <span class="project-browser">
                 <span class="case-art case-art--smartfood" aria-hidden="true"><span class="food-name">smart<span>food</span></span><span class="food-ticket">BALCÃO &nbsp; #1042<b>Em preparo</b>1× Smash Burger</span></span>
               </span>
-              <span class="project-open__hint mono">DETALHES +</span>
+              <span class="project-open__hint mono">Ver detalhes <b aria-hidden="true">+</b></span>
             </button>
             <div class="project-card__info">
               <div><span class="project-index mono">01 / Gestão de restaurantes</span><h3>Smart Food</h3></div>
-              <span class="visibility-badge mono">Demonstração</span>
+              <span class="visibility-badge mono">Aplicativo web</span>
             </div>
-            <p>Criei um painel para a cozinha receber pedidos, organizar a fila e avisar quando cada prato está pronto.</p>
+            <p>O cliente faz o pedido pelo celular e acompanha a entrega. A cozinha organiza as comandas por etapa, do preparo à saída.</p>
             <div class="project-card__footer mono">
-              <a href="https://smart-food-diotto.vercel.app/" target="_blank" rel="noopener">Testar a cozinha ↗</a>
+              <a href="https://smart-food-diotto.vercel.app/" target="_blank" rel="noopener">Abrir Smart Food ↗</a>
               <a href="https://github.com/Diottodev/smart-food" target="_blank" rel="noopener">Ver código ↗</a>
             </div>
           </article>
@@ -155,13 +140,13 @@
               <span class="project-browser">
                 <span class="case-art case-art--farmake" aria-hidden="true"><span class="far-name">FarMake<sup>®</sup></span><span class="far-flow"><b>BLING</b><i></i>⇄<i></i><b>LOJA</b></span></span>
               </span>
-              <span class="project-open__hint mono">DETALHES +</span>
+              <span class="project-open__hint mono">Ver detalhes <b aria-hidden="true">+</b></span>
             </button>
             <div class="project-card__info">
               <div><span class="project-index mono">02 / Integração com ERP</span><h3>FarMake</h3></div>
               <span class="visibility-badge mono">Código privado</span>
             </div>
-            <p>Integrei a loja ao Bling para atualizar o estoque a cada venda ou estorno.</p>
+            <p>Conectei a loja da FarMake ao Bling. Cada venda ou estorno atualiza o estoque nos dois sistemas.</p>
             <div class="project-card__footer mono">
               <a href="https://farmake.com.br/" target="_blank" rel="noopener">Visitar a loja ↗</a>
             </div>
@@ -171,13 +156,13 @@
               <span class="project-browser">
                 <span class="case-art case-art--vulto" aria-hidden="true"><img class="case-photo" src="images/vulto-ix.webp" alt="" loading="lazy"><img class="vulto-logo" src="images/vulto-ix.png" alt="" loading="lazy"></span>
               </span>
-              <span class="project-open__hint mono">DETALHES +</span>
+              <span class="project-open__hint mono">Ver detalhes <b aria-hidden="true">+</b></span>
             </button>
             <div class="project-card__info">
               <div><span class="project-index mono">03 / E-commerce</span><h3>VULTO IX</h3></div>
               <span class="visibility-badge mono">Loja online</span>
             </div>
-            <p>Desenvolvi a loja de streetwear que envia os pedidos à produção assim que o pagamento é aprovado.</p>
+            <p>Na loja de streetwear da VULTO IX, o cliente escolhe a estampa e o corte. Assim que o pagamento é aprovado, o pedido segue para produção.</p>
             <div class="project-card__footer mono">
               <a href="https://www.vultoix.store/" target="_blank" rel="noopener">Visitar a loja ↗</a>
             </div>
@@ -187,13 +172,13 @@
               <span class="project-browser">
                 <span class="case-art case-art--soul" aria-hidden="true"><img class="case-photo" src="images/soul-bakehouse.webp" alt="" loading="lazy"><span class="soul-name">Soul<br><i>Bakehouse.</i></span></span>
               </span>
-              <span class="project-open__hint mono">DETALHES +</span>
+              <span class="project-open__hint mono">Ver detalhes <b aria-hidden="true">+</b></span>
             </button>
             <div class="project-card__info">
               <div><span class="project-index mono">04 / Encomendas</span><h3>Soul Bakehouse</h3></div>
               <span class="visibility-badge mono">Site em inglês</span>
             </div>
-            <p>Criei o site de uma confeitaria de Calgary, no Canadá. O cliente monta a caixa de cookies e vê o preço mudar a cada escolha.</p>
+            <p>Para uma confeitaria de Calgary, criei um site em que o cliente combina sabores e vê o total da caixa de cookies antes de encomendar.</p>
             <div class="project-card__footer mono">
               <a href="https://soul-bakehouse-calgary.vercel.app/" target="_blank" rel="noopener">Ver a confeitaria ↗</a>
             </div>
@@ -206,13 +191,13 @@
                   <span class="runic-command"><b>$</b> npx @diottodev/runic<span></span></span>
                 </span>
               </span>
-              <span class="project-open__hint mono">DETALHES +</span>
+              <span class="project-open__hint mono">Ver detalhes <b aria-hidden="true">+</b></span>
             </button>
             <div class="project-card__info">
               <div><span class="project-index mono">05 / Ferramentas para devs</span><h3>Runic</h3></div>
               <span class="visibility-badge mono">Código aberto</span>
             </div>
-            <p>Organizei mais de 300 skills para assistentes de programação. Elas ajudam a revisar código, planejar alterações no banco e melhorar textos como este.</p>
+            <p>Reuni mais de 300 skills em uma ferramenta de código aberto para quem usa IA no editor. Usei o Runic para revisar este site e testar o Smart Food.</p>
             <div class="project-card__footer mono">
               <a href="https://github.com/Diottodev/runic" target="_blank" rel="noopener">Ver código ↗</a>
               <a href="https://www.npmjs.com/package/@diottodev/runic" target="_blank" rel="noopener">Ver no npm ↗</a>
@@ -231,11 +216,11 @@
       </div>
 
       <div class="about__grid">
-        <h2 class="about__title glsl-hover">O que acontece <em>depois do clique?</em></h2>
+        <h2 class="about__title glsl-hover">Da tela ao <em>banco de dados.</em></h2>
         <div class="about__body">
-          <p>Na Bertic, trabalhei com equipes que registravam dados em campo. Redesenhei a interface dos coletores em React e o tempo de coleta caiu 40%.</p>
-          <p>Hoje, na Cogna Educação, trabalho nas duas pontas das aplicações web. Desenvolvo as telas em React e Next.js e as APIs em Node.js.</p>
-          <p>Gosto de acompanhar o caminho dos dados até quem precisa deles. Na <a href="https://farmake.com.br/" target="_blank" rel="noopener">FarMake</a>, por exemplo, o clique que confirma uma venda também muda a quantidade de produtos disponível no estoque.</p>
+          <p>Na Bertic, desenvolvi em React uma interface para quem registra dados em campo. A equipe passou a fazer a coleta em <strong>40% menos tempo</strong>.</p>
+          <p>Hoje trabalho na Cogna Educação, onde desenvolvo interfaces em React e Next.js e APIs em Node.js.</p>
+          <p>Nos projetos independentes, acompanho o que acontece depois da compra. Na FarMake, uma venda altera o saldo do estoque. Na VULTO IX, ela dá início à produção da peça.</p>
         </div>
       </div>
     </section>
@@ -312,7 +297,7 @@
     </section>
 
     <!-- ══════════ EXPERIÊNCIA ══════════ -->
-    <section class="section xp">
+    <section class="section xp" id="experiencia">
       <div class="section__head">
         <span class="section__num mono">05</span>
         <span class="section__tag mono">EXPERIÊNCIA</span>
@@ -323,26 +308,26 @@
         <li class="xp__item">
           <span class="xp__period mono">2025 — ATUAL</span>
           <div class="xp__info">
-            <h3>Desenvolvedor de Software · Cogna Educação</h3>
+            <h3>Cogna Educação</h3>
             <p>Desenvolvo aplicações educacionais com React, Next.js e Node.js. Participo da revisão de código e das decisões de arquitetura e desempenho da equipe.</p>
           </div>
-          <span class="xp__place mono">COGNA EDUCAÇÃO</span>
+          <span class="xp__place mono">DESENVOLVEDOR DE SOFTWARE</span>
         </li>
         <li class="xp__item">
           <span class="xp__period mono">2024 — ATUAL</span>
           <div class="xp__info">
-            <h3>Desenvolvedor de Software · Projetos independentes</h3>
+            <h3>Projetos independentes</h3>
             <p>Desenvolvo lojas e sistemas de pedidos. Cuido do catálogo, do checkout e das integrações com serviços de pagamento, produção e estoque.</p>
           </div>
-          <span class="xp__place mono">INDEPENDENTE</span>
+          <span class="xp__place mono">FULL STACK</span>
         </li>
         <li class="xp__item">
           <span class="xp__period mono">2022 — 2025</span>
           <div class="xp__info">
-            <h3>Desenvolvedor de Software · Bertic</h3>
+            <h3>Bertic</h3>
             <p>Trabalhei na plataforma industrial da Bertic e na aplicação dos coletores de campo. Usei React, Next.js e Node.js para conectar as leituras à plataforma.</p>
           </div>
-          <span class="xp__place mono">BERTIC</span>
+          <span class="xp__place mono">DESENVOLVEDOR DE SOFTWARE</span>
         </li>
       </ul>
     </section>
@@ -355,7 +340,7 @@
           <span class="hero__line"><span class="split-chars-scroll">VAMOS</span></span>
           <span class="hero__line hero__line--outline"><span class="split-chars-scroll">FALAR?</span></span>
         </h2>
-        <p class="contact__sub reveal-line"><span>Tem um projeto em mente ou uma vaga na sua equipe? Conte um pouco sobre o desafio por e-mail ou pelo LinkedIn.</span></p>
+        <p class="contact__sub reveal-line"><span>Tem um projeto em mente ou uma vaga na equipe? Me chame por e-mail ou pelo LinkedIn.</span></p>
 
         <button class="contact__email magnetic" id="copyEmail" data-cursor="hover">
           <span class="contact__email-text">nicodiottodev@gmail.com</span>
@@ -388,7 +373,7 @@
 
   <div class="project-viewer" id="projectViewer" aria-hidden="true">
     <button class="project-viewer__backdrop" type="button" data-close-project aria-label="Fechar prévia do projeto" tabindex="-1"></button>
-    <section class="project-viewer__dialog" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="projectViewerTitle" tabindex="-1">
+    <section class="project-viewer__dialog" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="projectViewerTitle" aria-describedby="projectViewerDescription" tabindex="-1">
       <header class="project-viewer__header"><span class="mono"><i class="dot"></i> SOBRE O PROJETO</span><button type="button" class="project-viewer__close magnetic" data-close-project aria-label="Fechar">FECHAR <b>×</b></button></header>
       <div class="project-viewer__frame" id="projectViewerFrame"></div>
       <div class="project-viewer__details"><div><span class="project-index mono" id="projectViewerVisibility"></span><h2 id="projectViewerTitle">Projeto</h2><p id="projectViewerDescription"></p><span class="mono project-viewer__stack" id="projectViewerStack"></span></div><div class="project-viewer__actions" id="projectViewerActions"></div></div>
@@ -398,6 +383,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=20261222-2"></script>
+  <script src="js/main.js?v=20261222-4"></script>
 </body>
 </html>

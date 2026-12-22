@@ -45,7 +45,10 @@
   }
 
   const scrollTo = (target) => {
-    if (lenis) lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+    if (lenis) lenis.scrollTo(target, {
+      offset: target === 0 ? 0 : -$(".header").offsetHeight,
+      duration: .75,
+    });
     else if (typeof target === "number") window.scrollTo({ top: target, behavior: reducedMotion ? "instant" : "smooth" });
     else target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
   };
@@ -113,11 +116,7 @@
       });
     });
 
-    // parallax leve no hero
-    gsap.to(".hero__content", {
-      y: -60, opacity: 0.35, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
+
   }
 
   /* ── CAMPO FLUIDO WEBGL (SIMULAÇÃO DE LÍQUIDO) ───── */
@@ -837,11 +836,11 @@ void main () {
   function closeProjectViewer() {
     if (!projectViewer.classList.contains("is-open")) return;
     projectViewer.classList.remove("is-open");
-    projectViewer.setAttribute("aria-hidden", "true");
     document.body.classList.remove("viewer-open");
     lenis && lenis.start();
     $$("body > header, main, footer").forEach((el) => el.inert = false);
     lastFocusedElement?.focus({ preventScroll: true });
+    projectViewer.setAttribute("aria-hidden", "true");
   }
 
   function openProjectViewer(card, trigger) {
@@ -863,7 +862,13 @@ void main () {
     lenis && lenis.stop();
     $$("body > header, main, footer").forEach((el) => el.inert = true);
     viewerDialog.scrollTop = 0;
-    viewerDialog.focus({ preventScroll: true });
+    const closeButton = $(".project-viewer__close", viewerDialog);
+    closeButton.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (projectViewer.classList.contains("is-open") && !viewerDialog.contains(document.activeElement)) {
+        closeButton.focus({ preventScroll: true });
+      }
+    });
   }
 
   $$(".project-open").forEach((button) => {
@@ -874,7 +879,7 @@ void main () {
     if (!projectViewer.classList.contains("is-open")) return;
     if (event.key === "Escape") closeProjectViewer();
     if (event.key === "Tab") {
-      const links = $("button, a", viewerDialog);
+      const links = $$("button, a", viewerDialog);
       const first = links[0], last = links.at(-1);
       if (event.shiftKey && [first, viewerDialog].includes(document.activeElement)) {
         event.preventDefault();
@@ -972,6 +977,9 @@ void main () {
     mobileMenu.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("menu-open", open);
     if (lenis) open ? lenis.stop() : lenis.start();
+    $$("main, body > footer").forEach((el) => el.inert = open);
+    if (open) requestAnimationFrame(() => { if (mobileMenu.classList.contains("is-open")) $(".mobile-menu__nav a").focus({preventScroll:true}); });
+    else if (mobileMenu.contains(document.activeElement)) menuToggle.focus({preventScroll:true});
   };
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("is-open")));
@@ -985,14 +993,36 @@ void main () {
   }
 
   /* ── NAV / VOLTAR AO TOPO ────────────────────────── */
-  $("#backToTop").addEventListener("click", () => scrollTo(0));
+  $("#backToTop").addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname + location.search);
+    $(".header__logo").focus({preventScroll:true});
+    scrollTo(0);
+  });
+  const navLinks = $$(".header__nav a, .mobile-menu__nav a");
+  const sections = $$("main > section[id]");
+  const updateNav = () => {
+    const current = sections.filter(s => s.getBoundingClientRect().top <= innerHeight * .36).at(-1);
+    navLinks.forEach(link => {
+      const active = current && link.hash === "#" + current.id;
+      if (active && !link.hasAttribute("aria-current")) link.setAttribute("aria-current","location");
+      else if (!active && link.hasAttribute("aria-current")) link.removeAttribute("aria-current");
+    });
+  };
+  window.addEventListener("scroll",updateNav,{passive:true});
+  updateNav();
   $$('.header__nav a, .mobile-menu__nav a, .header__logo, .hero__footer a').forEach((a) => {
     a.addEventListener("click", (e) => {
       const href = a.getAttribute("href");
       if (href && href.startsWith("#")) {
         e.preventDefault();
         const target = href === "#top" ? 0 : $(href);
-        if (target !== null) scrollTo(target);
+        if (target === null) return;
+        if (location.hash !== href) history.pushState(null, "", href);
+        if (target) {
+          target.tabIndex = -1;
+          target.focus({preventScroll:true});
+        }
+        scrollTo(target);
       }
     });
   });
