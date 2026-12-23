@@ -23,8 +23,8 @@ Execute `npm start` e abra `http://localhost:3000`. O site usa HTML, CSS e JavaS
 
 ## Publicação
 
-O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a versão dos arquivos no HTML. Antes do envio, confira os quatro destinos, a navegação por teclado e a visualização em telas pequenas.
+O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a versão dos arquivos no HTML. Antes do envio, confira os cinco projetos, a navegação por teclado e a visualização em telas pequenas.
 
 ## Publicação no Coolify
 
-Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Ao ativar o domínio próprio, atualize o endereço canônico, `og:url` e a URL nos dados estruturados.
+Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Durante o build, o Dockerfile define `https://nicodiotto.work/` como endereço canônico e atualiza os links do PuxaComanda e do Runic para seus subdomínios. O HTML do GitHub Pages mantém os links independentes.
