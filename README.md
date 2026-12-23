@@ -6,7 +6,7 @@ Aplicações web, lojas virtuais e integrações. Cada projeto tem um resumo, um
 
 | Projeto | Trabalho | Acesso |
 | --- | --- | --- |
-| Smart Food | Fila de pedidos, cardápio e gestão do turno | [Aplicativo](https://smart-food-diotto.vercel.app/) · [Código](https://github.com/Diottodev/smart-food) |
+| PuxaComanda | Fila de pedidos, cardápio e gestão do turno | [Aplicativo](https://puxacomanda.vercel.app/) · [Código](https://github.com/Diottodev/puxacomanda) |
 | FarMake | Integração do Bling com a loja virtual | [Loja](https://farmake.com.br/) · Código privado |
 | VULTO IX | Catálogo, sacola e checkout de streetwear | [Loja](https://www.vultoix.store/) |
 | Soul Bakehouse | Montagem de caixas personalizadas e encomendas | [Site](https://soul-bakehouse-calgary.vercel.app/) |
