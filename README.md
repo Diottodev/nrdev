@@ -27,4 +27,4 @@ O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a v
 
 ## Publicação no Coolify
 
-Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Durante o build, o Dockerfile define `https://nicodiotto.work/` como endereço canônico e atualiza os links do PuxaComanda e do Runic para seus subdomínios. O HTML do GitHub Pages mantém os links independentes.
+Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Durante o build, o Dockerfile define `https://nicodiotto.work/` como endereço canônico e direciona o sistema de restaurantes para `https://pedidos.nicodiotto.work/` e o catálogo de skills para `https://runic.nicodiotto.work/`. O HTML do GitHub Pages mantém os links independentes.
