@@ -55,9 +55,14 @@
 
   function initScrollAnimations() {
     if (reducedMotion) return;
-    gsap.from(".hero__title .hero__line > span", {
+    const revealTitle = () => gsap.from(".hero__title .hero__line > span", {
       y: "108%", duration: .8, stagger: .07, ease: "expo.out",
     });
+    if (document.body.hasAttribute("data-loading")) {
+      document.addEventListener("portfolio:reveal", revealTitle, { once: true });
+    } else {
+      revealTitle();
+    }
 
     // linhas que sobem
     $$(".reveal-line > span").forEach((el) => {
