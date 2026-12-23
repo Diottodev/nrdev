@@ -7,7 +7,7 @@ COPY js /usr/share/nginx/html/js
 # The static source stays usable on GitHub Pages until DNS switches over.
 RUN sed -i \
     -e 's|https://diottodev\.github\.io/nrdev/|https://nicodiotto.work/|g' \
-    -e 's|https://puxacomanda\.vercel\.app/|https://pedidos.nicodiotto.work/|g' \
+    -e 's|https://no-passe-diotto\.vercel\.app/|https://pedidos.nicodiotto.work/|g' \
     -e 's|https://www\.npmjs\.com/package/@diottodev/runic|https://runic.nicodiotto.work/|g' \
     -e 's|Ver no npm ↗|Abrir Runic ↗|g' \
     /usr/share/nginx/html/index.html

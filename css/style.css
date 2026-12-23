@@ -310,9 +310,9 @@ body.menu-open { overflow: hidden; }
 .runic-command { display:flex; align-items:center; gap:1.5cqw; padding:1.9cqw 2.6cqw; border:1px solid #f6cfb54d; background:#170b0e; font:2.55cqw/1.4 var(--font-mono); }
 .runic-command b { color:#f4958d; }
 .runic-command span { background:#eab591; width:1.2cqw; height:2.6cqw; }
-.case-art--puxacomanda { background:#faf6ea; color:#22251e; }
-.case-art--puxacomanda::before { content:""; position:absolute; inset:0 0 0 51%; background:#bc3016 url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=850&fit=crop&auto=format") center / cover; }
-.food-name { font:700 9.2cqw/.89 var(--font-body); letter-spacing:-.075em; margin:-5% 0 0 5%; }
+.case-art--no-passe { background:#faf6ea; color:#22251e; }
+.case-art--no-passe::before { content:""; position:absolute; inset:0 0 0 51%; background:#bc3016 url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=850&fit=crop&auto=format") center / cover; }
+.food-name { font:700 12.2cqw/.89 var(--font-body); letter-spacing:-.075em; margin:-5% 0 0 5%; }
 .food-name span { display:block; color:#bc3016; }
 .food-name::before { content:""; display:block; background:repeating-conic-gradient(#bc3016 0 25%,transparent 0 50%) 0 0/2.5cqw 2.5cqw; width:12.5cqw; height:2.5cqw; margin-bottom:2cqw; }
 .food-ticket { padding:2.2cqw; font:1.6cqw var(--font-mono); position:absolute; transform:rotate(-7deg); background:#fffdf3; left:41%; bottom:6%; box-shadow:0 2cqw 4cqw #170b0038; }
