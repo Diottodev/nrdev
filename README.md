@@ -1,12 +1,12 @@
 # nrdev · Portfólio de Nicolas Renz
 
-[Visite o portfólio](https://diottodev.github.io/nrdev/#trabalhos)
+[Visite o portfólio](https://nicodiotto.work/#trabalhos)
 
 Aplicações web, lojas virtuais e integrações. Cada projeto tem um resumo, uma prévia com os detalhes da implementação e um link direto.
 
 | Projeto | Trabalho | Acesso |
 | --- | --- | --- |
-| No Passe | Fila de pedidos, cardápio e gestão do turno | [Teste sem cadastro](https://no-passe-diotto.vercel.app/demo/pedidos) · [Código](https://github.com/Diottodev/no-passe) |
+| No Passe | Fila de pedidos, cardápio e gestão do turno | [Teste sem cadastro](https://pedidos.nicodiotto.work/demo/pedidos) · [Código](https://github.com/Diottodev/no-passe) |
 | FarMake | Integração do Bling com a loja virtual | [Loja](https://farmake.com.br/) · Código privado |
 | VULTO IX | Catálogo, sacola e checkout de streetwear | [Loja](https://www.vultoix.store/) |
 | Soul Bakehouse | Montagem de caixas personalizadas e encomendas | [Site](https://soul-bakehouse-calgary.vercel.app/) |
