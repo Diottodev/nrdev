@@ -12,8 +12,8 @@
   const count = document.getElementById("preloaderCount");
   const status = document.getElementById("preloaderStatus");
   const bar = document.getElementById("preloaderBar");
-  const greetings = ["OLÁ", "HELLO", "BONJOUR", "HOLA", "CIAO", "こんにちは", "OLÁ"];
-  const messages = ["CARREGANDO PORTFÓLIO", "COMPILANDO PIXELS", "CALIBRANDO ANIMAÇÕES", "QUASE LÁ", "PRONTO"];
+  const greetings = ["OLÁ", "TUDO BEM?", "BOAS-VINDAS"];
+  const messages = ["RIO GRANDE DO SUL", "INTERFACES", "APIs", "INTEGRAÇÕES", "PROJETOS"];
   const start = performance.now();
   let frame, exitTimer, revealTimer;
   const events = new AbortController();
@@ -34,7 +34,7 @@
   }
 
   function update(now) {
-    const t = Math.max(0, Math.min((now - start) / 2100, 1));
+    const t = Math.max(0, Math.min((now - start) / 1250, 1));
     const progress = t * t * (3 - 2 * t);
     const value = Math.floor(progress * 100);
     word.textContent = greetings[Math.min(Math.floor(t * greetings.length), greetings.length - 1)];
@@ -52,7 +52,7 @@
     }, 160);
   }
 
-  const fallback = setTimeout(finish, 3800);
+  const fallback = setTimeout(finish, 2600);
   const options = { signal: events.signal, passive: true };
   intro.addEventListener("click", finish, options);
   window.addEventListener("wheel", finish, options);

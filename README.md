@@ -1,16 +1,16 @@
 # nrdev · Portfólio de Nicolas Renz
 
-[Visite o portfólio](https://diottodev.github.io/nrdev/)
+[Visite o portfólio](https://diottodev.github.io/nrdev/#trabalhos)
 
 Aplicações web, lojas virtuais e integrações. Cada projeto tem um resumo, uma prévia com os detalhes da implementação e um link direto.
 
 | Projeto | Trabalho | Acesso |
 | --- | --- | --- |
-| No Passe | Fila de pedidos, cardápio e gestão do turno | [Aplicativo](https://no-passe-diotto.vercel.app/) · [Código](https://github.com/Diottodev/no-passe) |
+| No Passe | Fila de pedidos, cardápio e gestão do turno | [Teste sem cadastro](https://no-passe-diotto.vercel.app/demo/pedidos) · [Código](https://github.com/Diottodev/no-passe) |
 | FarMake | Integração do Bling com a loja virtual | [Loja](https://farmake.com.br/) · Código privado |
 | VULTO IX | Catálogo, sacola e checkout de streetwear | [Loja](https://www.vultoix.store/) |
 | Soul Bakehouse | Montagem de caixas personalizadas e encomendas | [Site](https://soul-bakehouse-calgary.vercel.app/) |
-| Runic | Catálogo de skills e servidor MCP para editores | [Código](https://github.com/Diottodev/runic) · [npm](https://www.npmjs.com/package/@diottodev/runic) |
+| Runic | Catálogo de skills e servidor MCP para editores | [Catálogo](https://runic.nicodiotto.work/) · [Código](https://github.com/Diottodev/runic) · [npm](https://www.npmjs.com/package/@diottodev/runic) |
 
 ## Desenvolvimento
 
@@ -27,4 +27,4 @@ O GitHub Pages publica a raiz de `main`. Ao mudar CSS e JavaScript, atualize a v
 
 ## Publicação no Coolify
 
-Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Durante o build, o Dockerfile define `https://nicodiotto.work/` como endereço canônico e direciona o sistema de restaurantes para `https://pedidos.nicodiotto.work/` e o catálogo de skills para `https://runic.nicodiotto.work/`. O HTML do GitHub Pages mantém os links independentes.
+Use o Dockerfile da raiz, a porta interna 80 e a verificação de saúde em `/health`. A imagem do Nginx contém o HTML e os diretórios públicos de estilos, scripts e imagens. Durante o build, o Dockerfile define `https://nicodiotto.work/` como endereço canônico. Os dois ambientes usam o mesmo link para a demonstração pública do No Passe. Só altere esse link após verificar o HTTPS e abrir diretamente a rota `/demo/pedidos` no novo domínio.

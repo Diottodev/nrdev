@@ -25,7 +25,7 @@
     "name": "Nicolas Renz",
     "alternateName": "Nicolas Diotto",
     "url": "https://diottodev.github.io/nrdev/",
-    "jobTitle": "Desenvolvedor de Software",
+    "jobTitle": "Engenheiro de Software Pleno",
     "worksFor": { "@type": "Organization", "name": "Cogna Educação" },
     "sameAs": [
       "https://github.com/Diottodev",
@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261223-3" />
+  <link rel="stylesheet" href="css/style.css?v=20261228-1" />
 </head>
 <body>
   <!-- ══════════ PRELOADER ══════════ -->
@@ -59,7 +59,7 @@
     <div class="curtain curtain--1"></div>
     <div class="curtain curtain--2"></div>
   </div>
-  <script src="js/preloader.js?v=20261223-1"></script>
+  <script src="js/preloader.js?v=20261228-1"></script>
 
   <!-- ══════════ NOISE ══════════ -->
   <div class="noise" aria-hidden="true"></div>
@@ -105,14 +105,14 @@
     <!-- ══════════ HERO ══════════ -->
     <section class="hero glsl-hover">
       <div class="hero__content">
-        <p class="hero__label mono reveal-line"><span>DESENVOLVEDOR DE SOFTWARE</span></p>
+        <p class="hero__label mono reveal-line"><span>ENGENHEIRO DE SOFTWARE PLENO</span></p>
         <h1 class="hero__title" aria-label="Nicolas Renz">
           <span class="hero__line"><span class="split-chars">NICOLAS</span></span>
           <span class="hero__line hero__line--outline"><span class="split-chars">RENZ</span><span class="hero__asterisk accent split-chars">*</span></span>
         </h1>
         <div class="hero__row">
           <p class="hero__role reveal-line"><span>Aplicações web e integrações<br /><em>TypeScript, React e Node.js</em></span></p>
-          <p class="hero__desc reveal-line"><span>Na Cogna Educação, desenvolvo aplicações para o ensino. Também crio lojas virtuais e sistemas que conectam pedidos, pagamentos e estoque.</span></p>
+          <p class="hero__desc reveal-line"><span>Trabalho na Cogna Educação. Fora de lá, desenvolvo sistemas para quem precisa fechar o caixa, conferir o estoque ou organizar a fila da cozinha.</span></p>
         </div>
       </div>
 
@@ -138,7 +138,7 @@
       <h2 class="work__intro">Projetos selecionados</h2>
       <div class="project-group">
         <div class="project-grid">
-          <article class="project-card glsl-hover" data-project="no-passe" data-title="No Passe" data-visibility="Aplicativo web" data-description="Criei o cardápio digital e o painel da cozinha. Para evitar divergências entre o carrinho e a comanda, o banco recalcula o preço dos itens, dos adicionais e do frete antes de registrar cada pedido." data-stack="React · TypeScript · TanStack Start · Supabase">
+          <article class="project-card glsl-hover" data-project="no-passe" data-title="No Passe" data-visibility="Aplicativo web" data-description="Uma mesa encerra a conta no restaurante. Uma entrega ainda precisa sair da cozinha e chegar ao cliente. Modelei os dois caminhos e deixei o cálculo dos itens, adicionais e frete no PostgreSQL. Na demonstração, crie um pedido e avance a comanda. Os dados são fictícios." data-stack="React · TypeScript · TanStack Start · Supabase">
             <button class="project-open" type="button" aria-haspopup="dialog" aria-label="Detalhes de No Passe">
               <span class="project-browser">
                 <span class="case-art case-art--no-passe" aria-hidden="true"><span class="food-name">No <span>Passe</span></span><span class="food-ticket">BALCÃO &nbsp; #1042<b>Em preparo</b>1× Smash Burger</span></span>
@@ -149,13 +149,13 @@
               <div><span class="project-index mono">01 / Gestão de restaurantes</span><h3>No Passe</h3></div>
               <span class="visibility-badge mono">Aplicativo web</span>
             </div>
-            <p>O pedido feito pelo celular vira uma comanda na fila da cozinha. A equipe marca cada etapa e o cliente acompanha o preparo por um link individual.</p>
+            <p>O cliente faz o pedido pelo celular. A comanda aparece na cozinha e cada mudança de etapa chega ao cliente pelo link do pedido.</p>
             <div class="project-card__footer mono">
-              <a href="https://no-passe-diotto.vercel.app/" target="_blank" rel="noopener">Abrir No Passe ↗</a>
+              <a href="https://no-passe-diotto.vercel.app/demo/pedidos" target="_blank" rel="noopener">Testar sem cadastro ↗</a>
               <a href="https://github.com/Diottodev/no-passe" target="_blank" rel="noopener">Ver código ↗</a>
             </div>
           </article>
-          <article class="project-card glsl-hover" data-project="farmake" data-title="FarMake" data-visibility="Código privado" data-description="A equipe precisava acompanhar as vendas da loja e os saldos no ERP. Desenvolvi a sincronização de produtos e estoque com o Bling e um painel para a equipe conferir as movimentações. O código é privado." data-stack="Node.js · TypeScript · Prisma · PostgreSQL">
+          <article class="project-card glsl-hover" data-project="farmake" data-title="FarMake" data-visibility="Código privado" data-description="O trabalho não termina na venda. Quando há um estorno, o saldo precisa voltar a bater com o estoque da loja. Integrei o Bling ao e-commerce e criei o painel onde a equipe confere essas movimentações." data-stack="Node.js · TypeScript · Prisma · PostgreSQL">
             <button class="project-open" type="button" aria-haspopup="dialog" aria-label="Detalhes de FarMake">
               <span class="project-browser">
                 <span class="case-art case-art--farmake" aria-hidden="true"><span class="far-name">FarMake<sup>®</sup></span><span class="far-flow"><b>BLING</b><i></i>⇄<i></i><b>LOJA</b></span></span>
@@ -217,10 +217,10 @@
               <div><span class="project-index mono">05 / Ferramentas para devs</span><h3>Runic</h3></div>
               <span class="visibility-badge mono">Código aberto</span>
             </div>
-            <p>Reuni mais de 300 skills em uma ferramenta de código aberto para quem usa IA no editor. Usei o Runic para revisar este site e testar o fluxo de pedidos do No Passe.</p>
+            <p>Quando quero revisar uma API, busco a tarefa no editor e carrego só as instruções de que preciso. O servidor MCP do Runic faz essa busca em mais de 300 skills.</p>
             <div class="project-card__footer mono">
               <a href="https://github.com/Diottodev/runic" target="_blank" rel="noopener">Ver código ↗</a>
-              <a href="https://www.npmjs.com/package/@diottodev/runic" target="_blank" rel="noopener">Ver no npm ↗</a>
+              <a href="https://runic.nicodiotto.work/" target="_blank" rel="noopener">Abrir catálogo ↗</a>
             </div>
           </article>
         </div>
@@ -236,9 +236,9 @@
       </div>
 
       <div class="about__grid">
-        <h2 class="about__title glsl-hover">Da tela ao <em>banco de dados.</em></h2>
+        <h2 class="about__title glsl-hover">O trabalho <em>em campo.</em></h2>
         <div class="about__body">
-          <p>Na Bertic, desenvolvi em React uma interface para quem registra dados em campo. A equipe passou a fazer a coleta em <strong>40% menos tempo</strong>.</p>
+          <p>Na Bertic, desenvolvi a interface dos coletores de dados em React. Com a mudança, a equipe passou a registrar as leituras em <strong>40% menos tempo</strong>.</p>
           <p>Hoje trabalho na Cogna Educação, onde desenvolvo interfaces em React e Next.js e APIs em Node.js.</p>
           <p>Nos projetos independentes, acompanho o que acontece depois da compra. Na FarMake, uma venda altera o saldo do estoque. Na VULTO IX, ela dá início à produção da peça.</p>
         </div>
@@ -255,7 +255,7 @@
       <div class="github__layout">
         <div class="github__intro">
           <div class="github__identity"><img src="https://avatars.githubusercontent.com/u/89016052?v=4" alt="Avatar de Nicolas Renz no GitHub" loading="lazy" /><div><span class="mono">@DIOTTODEV</span><h2>Código<br /><em>público.</em></h2></div></div>
-          <p>Veja como calculo o valor de cada pedido no projeto No Passe e como o Runic encontra a skill certa para cada tarefa.</p>
+          <p>Veja nos testes como uma comanda passa da cozinha para o caixa no No Passe e como o editor busca uma skill no Runic.</p>
           <a class="github__profile magnetic" href="https://github.com/Diottodev" target="_blank" rel="noopener" data-cursor="hover">VER PERFIL COMPLETO <span>↗</span></a>
         </div>
         <div class="github__data">
@@ -403,6 +403,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script src="js/main.js?v=20261223-3"></script>
+  <script src="js/main.js?v=20261228-1"></script>
 </body>
 </html>
