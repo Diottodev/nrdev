@@ -4,6 +4,7 @@ COPY index.html /usr/share/nginx/html/
 COPY css /usr/share/nginx/html/css
 COPY images /usr/share/nginx/html/images
 COPY js /usr/share/nginx/html/js
+COPY rumo /usr/share/nginx/html/rumo
 # Only the canonical portfolio address changes between Pages and Coolify.
 RUN sed -i 's|https://diottodev\.github\.io/nrdev/|https://nicodiotto.work/|g' /usr/share/nginx/html/index.html
 EXPOSE 80
